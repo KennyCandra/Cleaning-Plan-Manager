@@ -1,0 +1,193 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-num: 'Space Grotesk', Inter, system-ui, sans-serif;
+
+  /* md: the sidebar appears as a rail. xl: it is full width. 2xl: details open beside a list, not over it. */
+  --breakpoint-lg: 68.75rem;
+  --breakpoint-2xl: 90rem;
+  --breakpoint-3xl: 100rem;
+
+  --radius-control: 10px;
+  --radius-tag: 7px;
+  --radius-panel: 16px;
+  --radius-dialog: 20px;
+
+  --animate-rise: rise 0.16s ease-out;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  }
+
+  /* The rest of this block is the same in both themes. */
+  --color-brand: #172e95;
+  --color-person-1: #e2e7ff;
+  --color-person-1-fg: #243988;
+  --color-person-2: #d4eee6;
+  --color-person-2-fg: #074d42;
+  --color-person-3: #ffdfc6;
+  --color-person-3-fg: #7b3d1c;
+  --color-person-4: #eadcf8;
+  --color-person-4-fg: #562d7e;
+  /* QR codes and their printed sheet are always dark on white. */
+  --color-paper-ink: #111111;
+  --color-paper-line: #aaaaaa;
+}
+
+/* Every colour switches with the theme, so components never need `dark:`. */
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+
+  --color-nav: var(--nav);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-done: var(--done);
+  --color-done-soft: var(--done-soft);
+  --color-late: var(--late);
+  --color-late-soft: var(--late-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-pending: var(--pending);
+  --color-pending-soft: var(--pending-soft);
+
+  --color-overlay: var(--overlay);
+  --shadow-overlay: var(--overlay-shadow);
+}
+
+:root {
+  --ground: #f6f4ee;
+  --surface: #fffefb;
+  --subtle: #eeebe3;
+  --line: #dfddd6;
+  --line-strong: #7b808b;
+  --fg: #171d2c;
+  --fg-muted: #525967;
+
+  --nav: #172e95;
+  --primary: #2343c9;
+  --on-primary: #ffffff;
+  --primary-soft: #e7edff;
+  --done: #00634b;
+  --done-soft: #dcf4e9;
+  --late: #834400;
+  --late-soft: #fff0d0;
+  --danger: #ab2336;
+  --danger-soft: #ffe7e9;
+  --pending: #6535a1;
+  --pending-soft: #f0e8ff;
+
+  --overlay: rgb(15 22 42 / 0.4);
+  --overlay-shadow: 0 16px 48px rgb(15 22 42 / 0.18);
+  color-scheme: light;
+}
+
+.dark {
+  --ground: #111622;
+  --surface: #191f2c;
+  --subtle: #252d3c;
+  --line: #354054;
+  --line-strong: #828da6;
+  --fg: #f4f5fc;
+  --fg-muted: #b5bdcf;
+
+  --nav: #172a72;
+  --primary: #aabeff;
+  --on-primary: #10192f;
+  --primary-soft: #253459;
+  --done: #78e3b8;
+  --done-soft: #133c32;
+  --late: #ffd18c;
+  --late-soft: #483118;
+  --danger: #ffa5af;
+  --danger-soft: #4b202b;
+  --pending: #d0b0ff;
+  --pending-soft: #392653;
+
+  --overlay: rgb(0 0 0 / 0.62);
+  --overlay-shadow: 0 16px 48px rgb(0 0 0 / 0.33);
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    @apply bg-ground font-sans text-sm text-fg antialiased;
+  }
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+  /* One arrow for every browser; its grey reads on both themes. */
+  select {
+    appearance: none;
+    background: no-repeat right 10px center / 16px
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%237b808b' stroke-width='1.8'/%3E%3C/svg%3E");
+  }
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Times, counts and record numbers. */
+@utility num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small spaced capitals that name a group of rows. */
+@utility caps {
+  @apply text-[11px] leading-[1.35] font-semibold tracking-[1.25px] uppercase;
+}
+
+/* "Window closed without a scan", in the timeline. */
+@utility hatch {
+  background: repeating-linear-gradient(-45deg, var(--danger-soft) 0 3px, var(--danger) 3px 5px);
+}
+
+@layer components {
+  .data-table {
+    @apply w-full border-separate border-spacing-0 text-left text-[13px];
+  }
+  .data-table :where(th, td) {
+    @apply border-b border-line px-2.5 py-[13px] align-middle min-[900px]:px-3 2xl:px-[18px] 2xl:py-3.5;
+  }
+  .data-table thead th {
+    @apply text-xs font-medium whitespace-nowrap text-fg-muted;
+  }
+  .data-table tbody:last-child tr:last-child > * {
+    @apply border-b-0;
+  }
+  /* The rows of the item whose details are open. */
+  .data-table tr[data-selected] {
+    @apply bg-primary-soft;
+  }
+  .data-table tr[data-selected] > :first-child {
+    box-shadow: inset 3px 0 var(--primary);
+  }
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+}
