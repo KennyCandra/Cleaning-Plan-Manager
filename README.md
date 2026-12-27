@@ -11,8 +11,8 @@ Cleaning staff confirm each room by scanning the QR code beside its door. Admins
 
 ## Videos
 
-- Walkthrough (4 to 5 minutes): _link to add_
-- Strength showcase, Backend (2 to 3 minutes): _link to add_
+- [Walkthrough](https://drive.google.com/file/d/163YBrsl3cx01ZSD3nMoguG5cClgG0ibW/view?usp=sharing) (4 minutes)
+- [Strength showcase: Backend](https://drive.google.com/file/d/1w1QGN1PuRWxlmrB_TIw33vG3t1I0h_Ld/view?usp=sharing) (2.5 minutes)
 
 ## Start
 
